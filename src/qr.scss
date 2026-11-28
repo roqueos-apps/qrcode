@@ -220,19 +220,37 @@
     cursor: pointer;
   }
 
-  &__tamanho select {
-    min-width: 120px;
-    padding: 10px 12px;
+  &__tamanhos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  &__tamanho-opcao {
+    min-height: 44px;
+    padding: 0 14px;
     border: 1px solid var(--qr-borda);
     border-radius: 10px;
     background: var(--qr-vidro);
-    color: var(--qr-texto);
+    color: var(--qr-texto-2);
     font: inherit;
     font-size: 13px;
+    cursor: pointer;
 
-    option {
-      background: var(--qr-fundo);
+    &:hover {
+      background: var(--qr-vidro-2);
       color: var(--qr-texto);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--qr-acento);
+      outline-offset: 2px;
+    }
+
+    &.ativo {
+      border-color: transparent;
+      background: var(--qr-acento);
+      color: #fff;
     }
   }
 

@@ -95,14 +95,25 @@
               <span>{{ t('fundo') }}</span>
               <input v-model="q.fundo.value" type="color" data-teste="fundo" @input="q.sujou()" />
             </label>
-            <label class="qr__tamanho">
-              <span>{{ t('tamanho') }}</span>
-              <select v-model.number="q.tamanho.value" data-teste="tamanho" @change="q.sujou()">
-                <option v-for="l in TAMANHOS" :key="l.valor" :value="l.valor">
+            <!-- O tamanho é uma fileira de botões, como o tipo, e não um select nativo: o
+                 menu do navegador não segue o tema do RoqueOS (28/11/2026). -->
+            <div class="qr__tamanho">
+              <span :id="idDoTamanho">{{ t('tamanho') }}</span>
+              <div class="qr__tamanhos" role="group" :aria-labelledby="idDoTamanho">
+                <button
+                  v-for="l in TAMANHOS"
+                  :key="l.valor"
+                  type="button"
+                  class="qr__tamanho-opcao"
+                  :class="{ ativo: q.tamanho.value === l.valor }"
+                  :aria-pressed="String(q.tamanho.value === l.valor)"
+                  :data-teste="`tamanho-${l.valor}`"
+                  @click="escolherTamanho(l.valor)"
+                >
                   {{ t(l.rotulo) }}
-                </option>
-              </select>
-            </label>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -181,7 +192,7 @@
 // A tela do QR Code. O motor (useQRCode.js) gera, guarda e fala com o sistema; aqui só se
 // desenha e se chama. As miniaturas do histórico nascem aqui, no aparelho, a partir do texto
 // e das cores de cada entrada: o histórico não guarda imagem nem URL.
-import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, reactive, ref, useId, watch } from 'vue'
 import { RosBotao, RosConfirmar, RosFolha, RosIcone, RosVazio } from '@roqueos-apps/ui'
 import { ACENTO, criarQRCode } from './useQRCode.js'
 import { TAMANHOS, TIPOS, gerarImagem, resumo, textoSobre } from './qr.js'
@@ -196,6 +207,13 @@ const props = defineProps({
 
 const t = (chave) => traduzir(props.estado.textos, chave)
 const q = criarQRCode({ sistema: props.sistema, t })
+
+const idDoTamanho = `qr-tamanho-${useId()}`
+function escolherTamanho(valor) {
+  if (q.tamanho.value === valor) return
+  q.tamanho.value = valor
+  q.sujou()
+}
 const estiloDoAcento = { '--qr-acento': ACENTO, '--qr-acento-rgb': '139, 92, 246' }
 
 const raiz = ref(null)
