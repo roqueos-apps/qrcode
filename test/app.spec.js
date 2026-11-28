@@ -187,7 +187,8 @@ describe('o QR Code pelo app-sdk', () => {
     await gerou(el)
     expect(teste('texto').value).toBe('https://exemplo.com/a')
     expect(teste('frente').value).toBe('#112233')
-    expect(teste('tamanho').value).toBe('500')
+    expect(teste('tamanho-500').getAttribute('aria-pressed')).toBe('true')
+    expect(teste('tamanho-300').getAttribute('aria-pressed')).toBe('false')
     expect(gravacoes).toEqual([])
     montagem.desmontar()
   })
@@ -219,6 +220,41 @@ describe('o QR Code pelo app-sdk', () => {
     frente.value = '#ff0000'
     frente.dispatchEvent(new Event('input'))
     await flushPromises()
+    expect(teste('imagem')).toBeNull()
+    montagem.desmontar()
+  })
+
+  // 28/11/2026: o tamanho era um select nativo, cujo menu ignora o tema do RoqueOS.
+  it('o tamanho é uma fileira de botões do app, e trocar apaga a imagem de antes', async () => {
+    const { el, montagem, teste } = montar()
+    await montou(el)
+    expect(el.querySelector('select')).toBeNull()
+    const grupo = el.querySelector('.qr__tamanhos')
+    expect(grupo.getAttribute('role')).toBe('group')
+    expect(document.getElementById(grupo.getAttribute('aria-labelledby')).textContent).toBe(
+      'Tamanho',
+    )
+    expect(
+      [...grupo.querySelectorAll('button')].map((b) => [
+        b.textContent.trim(),
+        b.getAttribute('aria-pressed'),
+      ]),
+    ).toEqual([
+      ['Pequeno', 'false'],
+      ['Médio', 'true'],
+      ['Grande', 'false'],
+      ['HD', 'false'],
+    ])
+    await digitar(teste('texto'), 'abc')
+    teste('gerar').click()
+    await gerou(el)
+    // O que já está escolhido não apaga nada.
+    teste('tamanho-300').click()
+    await flushPromises()
+    expect(teste('imagem')).not.toBeNull()
+    teste('tamanho-800').click()
+    await flushPromises()
+    expect(teste('tamanho-800').getAttribute('aria-pressed')).toBe('true')
     expect(teste('imagem')).toBeNull()
     montagem.desmontar()
   })

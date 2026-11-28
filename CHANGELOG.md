@@ -5,6 +5,14 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e
 
 ## [Não lançado]
 
+## [0.1.3] - 2026-11-28
+
+### Corrigido
+
+- O tamanho do QR Code deixa de ser um select nativo, cujo menu o navegador desenha fora do
+  tema do RoqueOS, e vira uma fileira de botões como a do tipo (Pequeno, Médio, Grande e HD),
+  com o escolhido marcado. Trocar de tamanho apaga a imagem de antes, como a cor.
+
 ## [0.1.2] - 2026-11-28
 
 ### Mudado
