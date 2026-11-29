@@ -1,6 +1,6 @@
 {
   "name": "@roqueos-apps/qrcode",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "description": "O QR Code do RoqueOS: gera o código de link, Wi-Fi, e-mail, telefone, SMS ou texto no próprio aparelho, com cor e tamanho, e guarda o histórico na conta, nos dez idiomas do sistema.",
   "license": "MIT",

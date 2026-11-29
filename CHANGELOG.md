@@ -5,6 +5,14 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e
 
 ## [Não lançado]
 
+## [0.1.4] - 2026-11-29
+
+### Corrigido
+
+- O tipo e o tamanho escolhidos ficam legíveis: o texto branco ia sobre o violeta do app, a
+  4,2:1, abaixo dos 4,5 da WCAG. O fundo do botão escolhido é o mesmo violeta, fechado até
+  7:1 com o branco.
+
 ## [0.1.3] - 2026-11-28
 
 ### Corrigido
