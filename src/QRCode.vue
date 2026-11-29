@@ -214,7 +214,13 @@ function escolherTamanho(valor) {
   q.tamanho.value = valor
   q.sujou()
 }
-const estiloDoAcento = { '--qr-acento': ACENTO, '--qr-acento-rgb': '139, 92, 246' }
+// O acento cheio leva texto branco: o violeta do app (#8b5cf6) dava 4,2:1 com branco, abaixo
+// dos 4,5 da WCAG (axe, 29/11/2026). O cheio é o mesmo violeta, fechado até 7:1.
+const estiloDoAcento = {
+  '--qr-acento': ACENTO,
+  '--qr-acento-rgb': '139, 92, 246',
+  '--qr-acento-cheio': '#6d28d9',
+}
 
 const raiz = ref(null)
 const historicoAberto = ref(false)

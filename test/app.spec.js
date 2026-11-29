@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 // O QR Code como o app-sdk entende um app: o `mount` que o RoqueOS chama, com o sistema falso
 // do SDK. O que importa aqui é o que cada ação grava no histórico (e o que não grava: a URL de
 // imagem de terceiro e os dados da conta que o app de antes guardava) e o que ela faz com a
@@ -221,6 +222,20 @@ describe('o QR Code pelo app-sdk', () => {
     frente.dispatchEvent(new Event('input'))
     await flushPromises()
     expect(teste('imagem')).toBeNull()
+    montagem.desmontar()
+  })
+
+  // 29/11/2026, axe no RoqueOS: o botão escolhido era branco sobre o violeta do app, 4,2:1.
+  // O fundo cheio é o violeta fechado, e o branco passa de 4,5:1 nos dois temas.
+  it('o botão escolhido usa o acento cheio, que segura texto branco', async () => {
+    const { el, montagem } = montar()
+    await montou(el)
+    const raiz = el.querySelector('[style*="--qr-acento"]')
+    expect(raiz.style.getPropertyValue('--qr-acento-cheio')).toBe('#6d28d9')
+    const css = readFileSync('src/qr.scss', 'utf8')
+    const ativos = [...css.matchAll(/&\.ativo \{([^}]*)\}/g)].map((m) => m[1])
+    expect(ativos.length).toBeGreaterThan(0)
+    for (const bloco of ativos) expect(bloco).toContain('background: var(--qr-acento-cheio)')
     montagem.desmontar()
   })
 
