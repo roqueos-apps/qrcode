@@ -2,7 +2,7 @@
 
 _[English](README.md) | Português_
 
-O QR Code do [RoqueOS](https://roqueos.com.br): gera o código de um link, de uma rede Wi-Fi, de um e-mail, de um telefone, de um SMS ou de qualquer texto, com a cor do código, a cor do fundo e o tamanho que você escolher, e baixa, copia ou compartilha a imagem. **O código é desenhado no próprio aparelho**: o texto não vai para serviço nenhum. Com a conta, cada código gerado entra num histórico que volta em qualquer aparelho. Nos dez idiomas do RoqueOS.
+O QR Code do [RoqueOS](https://roqueos.com.br): gera o código de um link, de uma rede Wi-Fi, de um e-mail, de um telefone, de um SMS ou de qualquer texto, com a cor do código, a cor do fundo e o tamanho que você escolher, e baixa, copia ou compartilha a imagem. **O código é desenhado no próprio aparelho**: nenhum serviço externo gera a imagem. Com a conta, o histórico acompanha você nos seus aparelhos. Códigos de Wi-Fi ficam fora do histórico. O app exige um código mais escuro que o fundo, com contraste mínimo de 3:1, e oferece a opção de usar preto e branco. Nos dez idiomas do RoqueOS.
 
 Use de graça em [roqueos.com.br](https://roqueos.com.br), no computador, no celular e na TV.
 

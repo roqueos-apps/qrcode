@@ -73,6 +73,39 @@ describe('o QR Code pelo app-sdk', () => {
     document.body.innerHTML = ''
   })
 
+  it('avisa sobre contraste baixo e oferece a correção', async () => {
+    const { el, montagem, teste } = montar()
+    await montou(el)
+    await digitar(teste('texto'), 'exemplo')
+    for (const cor of ['#ffffff', '#eeeeee']) {
+      await digitar(teste('frente'), cor)
+      expect(teste('gerar').disabled).toBe(true)
+    }
+    teste('corrigir').click()
+    await flushPromises()
+    expect(teste('frente').value).toBe('#000000')
+    teste('gerar').click()
+    await gerou(el)
+    montagem.desmontar()
+  })
+  it('mantém Wi-Fi fora do histórico e oculta as miniaturas e o texto antigos', async () => {
+    const texto = 'wifi:T:WPA;S:Rede;P:Exemplo;;'
+    const { el, montagem, teste, gravacoes } = montar({ semear: [antiga('a', { text: texto })] })
+    await montou(el)
+    await digitar(teste('texto'), texto)
+    teste('gerar').click()
+    await gerou(el)
+    await flushPromises()
+    expect(gravacoes).toEqual([])
+    teste('abrir-historico').click()
+    await vi.waitFor(() => expect(teste('entrada-a')).not.toBeNull())
+    expect(teste('entrada-a').textContent).not.toContain('Exemplo')
+    expect(teste('entrada-a').querySelector('img')).toBeNull()
+    teste('entrada-a').click()
+    await flushPromises()
+    expect(teste('texto').value).toBe(texto)
+    montagem.desmontar()
+  })
   it('o id e as capacidades são os do manifesto, e o manifesto é válido', () => {
     expect(qrcode.id).toBe('qrcode')
     expect(manifesto.id).toBe(qrcode.id)
@@ -406,6 +439,35 @@ describe('o QR Code pelo app-sdk', () => {
     })
     vi.unstubAllGlobals()
     montagem.desmontar()
+  })
+
+  it('Wi-Fi só compartilha a imagem, sem texto ou cópia da senha', async () => {
+    const { el, montagem, teste, gravacoes } = montar()
+    await montou(el)
+    teste('tipo-wifi').click()
+    await flushPromises()
+    teste('gerar').click()
+    await gerou(el)
+    expect(gravacoes).toEqual([])
+    const share = vi.fn(),
+      writeText = vi.fn()
+    const acao = (nome) =>
+      [...el.querySelectorAll('button')].find((b) => b.textContent.trim() === nome).click()
+    try {
+      vi.stubGlobal('navigator', { canShare: () => true, share })
+      acao('Compartilhar')
+      expect(share.mock.calls[0][0]).not.toHaveProperty('text')
+      expect(share.mock.calls[0][0].files[0].type).toBe('image/png')
+      vi.stubGlobal('navigator', { canShare: () => false, share, clipboard: { writeText } })
+      acao('Compartilhar')
+      acao('Copiar')
+      await flushPromises()
+      expect(share).toHaveBeenCalledOnce()
+      expect(writeText).not.toHaveBeenCalled()
+    } finally {
+      vi.unstubAllGlobals()
+      montagem.desmontar()
+    }
   })
 
   it('compartilhar manda o PNG com o texto; sem arquivo, o texto; sem folha nenhuma, copia', async () => {

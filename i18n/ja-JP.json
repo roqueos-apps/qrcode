@@ -46,5 +46,8 @@
   "tipoTelefone": "電話",
   "tipoTexto": "テキスト",
   "tipoUrl": "リンク",
-  "tipoWifi": "Wi-Fi"
+  "tipoWifi": "Wi-Fi",
+  "contraste": "コードの色を背景より濃くしてください。",
+  "corrigir": "白黒にする",
+  "wifiLocal": "Wi-Fi コードは履歴に保存されません。"
 }

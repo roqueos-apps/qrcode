@@ -147,9 +147,9 @@ describe('os detalhes', () => {
   })
 
   it('o texto do vazio fica legível sobre o fundo escolhido', () => {
-    expect(textoSobre('#ffffff')).toBe('rgba(0, 0, 0, 0.55)')
-    expect(textoSobre('#000000')).toBe('rgba(255, 255, 255, 0.75)')
-    expect(textoSobre('#8b5cf6')).toBe('rgba(255, 255, 255, 0.75)')
+    expect(textoSobre('#ffffff')).toBe('#000000')
+    expect(textoSobre('#000000')).toBe('#ffffff')
+    expect(textoSobre('#8b5cf6')).toBe('#000000')
   })
 
   it('o id serve para o SDK, e dois gerados no mesmo milésimo não colidem', () => {

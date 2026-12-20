@@ -46,5 +46,8 @@
   "tipoTelefone": "Telefon",
   "tipoTexto": "Text",
   "tipoUrl": "Link",
-  "tipoWifi": "WLAN"
+  "tipoWifi": "WLAN",
+  "contraste": "Der Code muss dunkler als der Hintergrund sein.",
+  "corrigir": "Schwarzweiß verwenden",
+  "wifiLocal": "WLAN-Codes werden nicht im Verlauf gespeichert."
 }

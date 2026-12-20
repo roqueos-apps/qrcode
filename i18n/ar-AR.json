@@ -46,5 +46,8 @@
   "tipoTelefone": "هاتف",
   "tipoTexto": "نص",
   "tipoUrl": "رابط",
-  "tipoWifi": "Wi-Fi"
+  "tipoWifi": "Wi-Fi",
+  "contraste": "يجب أن يكون الرمز أغمق من الخلفية.",
+  "corrigir": "استخدام الأبيض والأسود",
+  "wifiLocal": "لا تُحفظ رموز Wi-Fi في السجل."
 }

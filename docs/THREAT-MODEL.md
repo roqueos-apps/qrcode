@@ -43,7 +43,7 @@ The text of a code. It can be a link, a phone number, or the password of a Wi-Fi
 ## 4. What it does not protect
 
 - The same origin is not a security boundary. The SDK says so: for a first-party app, capabilities organize the code, and security comes from review on merge and the exact version pin in RoqueOS (`app-sdk` `src/contrato.js`). Code merged here can read what the RoqueOS page reads.
-- The text is stored in clear in the person's account. Whoever has access to the account, or to RoqueOS's backend, sees the Wi-Fi password saved there. Generating without an account keeps it out of the history.
+- Wi-Fi codes (preset or WIFI: payload) bypass account history. Older entries stay in the account, with text and thumbnails hidden in the list. Opening one reveals its contents. Other codes still sync as plain text. Sharing or copying a Wi-Fi code uses only its image, which contains the credentials.
 - The downloaded or shared PNG carries the text, readable by anyone who scans it; once it leaves the app, it is the person's.
 - The remote-address test reads only `src/*.js` and `src/*.vue` at the top level of `src/`, without comments. An address assembled at runtime, or in another file type, would pass it; review is what catches that.
 - The clipboard is the browser's: other code on the device may read what was copied.

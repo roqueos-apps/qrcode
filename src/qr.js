@@ -36,18 +36,23 @@ const HEX = /^#[0-9a-f]{6}$/i
 export const cor = (valor, reserva) =>
   typeof valor === 'string' && HEX.test(valor) ? valor : reserva
 
-/**
- * A cor do texto que fica legível sobre um fundo `#rrggbb`: escura no fundo claro, clara no
- * escuro (luminância relativa do WCAG, corte em 0,5).
- */
-export function textoSobre(fundo) {
+function luminancia(fundo) {
   const hex = cor(fundo, FUNDO_PADRAO).slice(1)
   const canal = (i) => {
     const c = parseInt(hex.slice(i, i + 2), 16) / 255
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
   }
-  const luz = 0.2126 * canal(0) + 0.7152 * canal(2) + 0.0722 * canal(4)
-  return luz > 0.5 ? 'rgba(0, 0, 0, 0.55)' : 'rgba(255, 255, 255, 0.75)'
+  return 0.2126 * canal(0) + 0.7152 * canal(2) + 0.0722 * canal(4)
+}
+
+// A tinta deve ser mais escura do que o papel. A margem de 3:1 é um limite do app.
+export const coresLegiveis = (frente, fundo) =>
+  (luminancia(fundo) + 0.05) / (luminancia(frente) + 0.05) >= 3
+
+export const ehWifi = ({ tipo, texto }) => tipo === 'wifi' || /^wifi:/i.test(texto.trimStart())
+
+export function textoSobre(fundo) {
+  return luminancia(fundo) > 0.179 ? '#000000' : '#ffffff'
 }
 
 /** Tamanho da lista; qualquer outro vira o padrão. */

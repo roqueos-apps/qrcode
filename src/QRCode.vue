@@ -13,7 +13,7 @@
           />
           <div v-else class="qr__vazio" :style="{ color: textoSobre(q.fundo.value) }">
             <RosIcone nome="qr_code_2" :tamanho="80" />
-            <p>{{ t('digiteParaGerar') }}</p>
+            <p>{{ q.texto.value.trim() ? t('previa') : t('digiteParaGerar') }}</p>
           </div>
         </div>
         <div v-if="q.imagem.value" class="qr__acoes">
@@ -55,6 +55,11 @@
             @input="q.sujou()"
           ></textarea>
         </label>
+        <span v-if="q.wifi.value" role="status" class="qr__aviso">{{ t('wifiLocal') }}</span>
+        <div v-if="q.semContraste.value" role="status" class="qr__aviso">
+          {{ t('contraste') }}
+          <RosBotao data-teste="corrigir" @click="q.corrigirCores()">{{ t('corrigir') }}</RosBotao>
+        </div>
         <RosBotao
           variante="primario"
           icone="qr_code_2"
@@ -149,14 +154,14 @@
             @click="abrirEntrada(e)"
           >
             <img
-              v-if="miniaturas[e.id]"
+              v-if="!ehWifi(e) && miniaturas[e.id]"
               :src="miniaturas[e.id]"
               alt=""
               class="qr__miniatura"
               :style="{ background: e.fundo }"
             />
             <span v-else class="qr__miniatura" :style="{ background: e.fundo }"></span>
-            <span class="qr__entrada-texto">{{ resumo(e.texto) }}</span>
+            <span class="qr__entrada-texto">{{ ehWifi(e) ? t('tipoWifi') : resumo(e.texto) }}</span>
           </button>
         </li>
       </ul>
@@ -195,7 +200,7 @@
 import { computed, onBeforeUnmount, reactive, ref, useId, watch } from 'vue'
 import { RosBotao, RosConfirmar, RosFolha, RosIcone, RosVazio } from '@roqueos-apps/ui'
 import { ACENTO, criarQRCode } from './useQRCode.js'
-import { TAMANHOS, TIPOS, gerarImagem, resumo, textoSobre } from './qr.js'
+import { ehWifi, TAMANHOS, TIPOS, gerarImagem, resumo, textoSobre } from './qr.js'
 import { traduzir } from './textos.js'
 
 const props = defineProps({
@@ -235,7 +240,7 @@ watch(
     const vivas = new Set(entradas.map((e) => e.id))
     for (const id of Object.keys(miniaturas)) if (!vivas.has(id)) delete miniaturas[id]
     for (const e of entradas) {
-      if (miniaturas[e.id]) continue
+      if (ehWifi(e) || miniaturas[e.id]) continue
       gerarImagem(e.texto, { tamanho: 200, frente: e.frente, fundo: e.fundo })
         .then((url) => {
           if (vivas.has(e.id)) miniaturas[e.id] = url

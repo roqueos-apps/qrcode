@@ -9,7 +9,7 @@
 .qr {
   --qr-texto: rgba(var(--ros-text-rgb, 255, 255, 255), 0.95);
   --qr-texto-2: rgba(var(--ros-text-rgb, 255, 255, 255), 0.7);
-  --qr-texto-3: rgba(var(--ros-text-rgb, 255, 255, 255), 0.55);
+  --qr-texto-3: rgba(var(--ros-text-rgb, 255, 255, 255), 0.68);
   --qr-borda: rgba(var(--ros-line-rgb, 255, 255, 255), 0.1);
   --qr-borda-2: rgba(var(--ros-line-rgb, 255, 255, 255), 0.18);
   --qr-vidro: rgba(var(--ros-fill-rgb, 255, 255, 255), 0.05);
@@ -34,6 +34,14 @@
   *::before,
   *::after {
     box-sizing: inherit;
+  }
+
+  &__aviso {
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--qr-texto);
   }
 
   &__principal {
