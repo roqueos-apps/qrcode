@@ -43,7 +43,7 @@ O texto de um código. Ele pode ser um link, um telefone ou a senha de uma rede 
 ## 4. O que não protege
 
 - A mesma origem não é fronteira de segurança. O SDK diz isso: num app de primeira parte, as capacidades organizam o código, e a segurança vem da revisão no merge e do pin exato de versão no RoqueOS (`src/contrato.js` do `app-sdk`). Código mesclado aqui lê o que a página do RoqueOS lê.
-- O texto fica guardado aberto na conta da pessoa. Quem tem acesso à conta, ou ao backend do RoqueOS, vê a senha do Wi-Fi guardada ali. Gerar sem conta deixa o texto fora do histórico.
+- Códigos de Wi-Fi (modelo ou conteúdo WIFI:) não entram no histórico. Entradas antigas continuam na conta, com texto e miniatura ocultos na lista. Abrir uma delas revela o conteúdo. Os demais códigos ainda sincronizam em texto aberto. Compartilhar ou copiar Wi-Fi usa só a imagem, que contém as credenciais.
 - O PNG baixado ou compartilhado leva o texto, legível por quem escanear; depois que sai do app, é da pessoa.
 - O teste de endereço remoto lê só `src/*.js` e `src/*.vue` no primeiro nível de `src/`, sem os comentários. Um endereço montado em tempo de execução, ou em outro tipo de arquivo, passaria; quem pega isso é a revisão.
 - A área de transferência é do navegador: outro código no aparelho pode ler o que foi copiado.

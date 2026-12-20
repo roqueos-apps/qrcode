@@ -2,7 +2,7 @@
 
 _English | [Português](README.pt-BR.md)_
 
-The QR Code app of [RoqueOS](https://roqueos.com.br): it makes the code for a link, a Wi-Fi network, an email, a phone number, an SMS or any text, with the code color, the background color and the size you pick, and downloads, copies or shares the image. **The code is drawn on your own device**: the text is never sent to any service. With an account, every code you make goes into a history that follows you across devices. In all ten RoqueOS languages.
+The QR Code app of [RoqueOS](https://roqueos.com.br): it makes the code for a link, a Wi-Fi network, an email, a phone number, an SMS or any text, with the code color, the background color and the size you pick, and downloads, copies or shares the image. **The code is drawn on your own device**: no external service generates the image. Signed-in users can access their history across devices. Wi-Fi codes stay out of history. The app requires a darker code on a lighter background with at least 3:1 contrast and offers a black-and-white preset. In all ten RoqueOS languages.
 
 Use it for free at [roqueos.com.br](https://roqueos.com.br), on the computer, the phone and the TV.
 

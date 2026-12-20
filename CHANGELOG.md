@@ -5,6 +5,15 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e
 
 ## [Não lançado]
 
+## [0.1.5] - 2026-12-20
+
+### Corrigido
+
+- O app avisa quando as cores têm contraste insuficiente ou estão invertidas e oferece
+  restaurar as cores antes de gerar.
+- Novos códigos de Wi-Fi ficam fora do histórico. Entradas antigas não exibem senha ou
+  miniatura na lista. Copiar e compartilhar Wi-Fi usam apenas a imagem, que contém a senha.
+
 ## [0.1.4] - 2026-11-29
 
 ### Corrigido

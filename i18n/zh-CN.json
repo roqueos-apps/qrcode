@@ -46,5 +46,8 @@
   "tipoTelefone": "电话",
   "tipoTexto": "文字",
   "tipoUrl": "链接",
-  "tipoWifi": "Wi-Fi"
+  "tipoWifi": "Wi-Fi",
+  "contraste": "二维码颜色需比背景更深。",
+  "corrigir": "使用黑白配色",
+  "wifiLocal": "Wi-Fi 二维码不会保存到历史记录中。"
 }

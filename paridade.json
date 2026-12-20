@@ -73,11 +73,13 @@
     },
     {
       "o_que": "Botão Gerar só com texto no campo",
-      "estado": "mantida",
+      "estado": "mudou",
       "testes": [
-        "test/app.spec.js › gera no aparelho e guarda no histórico só o texto, as cores, o tamanho e o tipo"
+        "test/app.spec.js › gera no aparelho e guarda no histórico só o texto, as cores, o tamanho e o tipo",
+        "test/app.spec.js › avisa sobre contraste baixo e oferece a correção"
       ],
-      "evidencia": "Comparado com src/QRCode.vue:58-66 e src/useQRCode.js:43,109 (podeGerar exige texto que não seja só espaço). O teste gera com texto; o botão desligado com o campo vazio não tem teste."
+      "evidencia": "Comparado com src/QRCode.vue:58-66 e src/useQRCode.js:43,109 (podeGerar exige texto que não seja só espaço). O teste gera com texto; o botão desligado com o campo vazio não tem teste.",
+      "nota": "Na versão 0.1.5, cores invertidas ou abaixo de 3:1 exigem correção antes de gerar, para evitar códigos ilegíveis."
     },
     {
       "o_que": "Gerar sem estar na conta",
@@ -136,11 +138,13 @@
     },
     {
       "o_que": "O código sai nas cores escolhidas",
-      "estado": "mantida",
+      "estado": "mudou",
       "testes": [
-        "test/qr.spec.js › a imagem é um PNG desenhado aqui, nas cores e no tamanho pedidos"
+        "test/qr.spec.js › a imagem é um PNG desenhado aqui, nas cores e no tamanho pedidos",
+        "test/app.spec.js › avisa sobre contraste baixo e oferece a correção"
       ],
-      "evidencia": "No código de antes, color e bgcolor iam na URL do serviço externo; comparado com src/qr.js:70-73. Medido na auditoria: o PNG tem só as duas cores pedidas. O teste gera com cores escolhidas, mas não confere a cor dos pixels."
+      "evidencia": "No código de antes, color e bgcolor iam na URL do serviço externo; comparado com src/qr.js:70-73. Medido na auditoria: o PNG tem só as duas cores pedidas. O teste gera com cores escolhidas, mas não confere a cor dos pixels.",
+      "nota": "Na versão 0.1.5, cores invertidas ou abaixo de 3:1 exigem correção antes de gerar, para evitar códigos ilegíveis."
     },
     {
       "o_que": "Margem em volta do código",
@@ -187,20 +191,22 @@
       "estado": "mudou",
       "testes": [
         "test/app.spec.js › copiar manda a imagem; sem cópia de imagem no navegador, manda o texto",
-        "test/app.spec.js › copiar a imagem recusada ainda copia o texto do código"
+        "test/app.spec.js › copiar a imagem recusada ainda copia o texto do código",
+        "test/app.spec.js › Wi-Fi só compartilha a imagem, sem texto ou cópia da senha"
       ],
       "evidencia": "Comparado com copiar() em src/useQRCode.js. O aviso \"Erro ao copiar\" não tem teste.",
-      "nota": "Intencional, pela privacidade. Antes copiava a URL da imagem no api.qrserver.com (\"URL copiada!\"). Agora copia a imagem PNG (\"Imagem copiada!\") e, onde o navegador não copia imagem ou recusa, o texto do código (\"Texto do QR Code copiado!\"). A URL não existe mais: o texto não sai do aparelho."
+      "nota": "Intencional, pela privacidade. Antes copiava a URL da imagem no api.qrserver.com (\"URL copiada!\"). Agora copia a imagem PNG (\"Imagem copiada!\") e, onde o navegador não copia imagem ou recusa, o texto do código (\"Texto do QR Code copiado!\"). A URL não existe mais: o texto não sai do aparelho. Na versão 0.1.5, o Wi-Fi aceita apenas a imagem, para evitar expor a senha como texto."
     },
     {
       "o_que": "Compartilhar",
       "estado": "mudou",
       "testes": [
         "test/app.spec.js › compartilhar manda o PNG com o texto; sem arquivo, o texto; sem folha nenhuma, copia",
-        "test/app.spec.js › cancelar a folha de compartilhar não copia nada"
+        "test/app.spec.js › cancelar a folha de compartilhar não copia nada",
+        "test/app.spec.js › Wi-Fi só compartilha a imagem, sem texto ou cópia da senha"
       ],
       "evidencia": "Comparado com compartilhar() em src/useQRCode.js.",
-      "nota": "Antes iam o título, o texto e o link da imagem no api.qrserver.com. Agora vai o PNG com o título e o texto; onde o aparelho não compartilha arquivo, a folha abre com o texto, como antes; sem folha nenhuma, copia. Cancelar a folha não copia mais (antes o cancelamento caía no copiar). O link da imagem de terceiro não existe mais, pelo conserto de privacidade."
+      "nota": "Antes iam o título, o texto e o link da imagem no api.qrserver.com. Agora vai o PNG com o título e o texto; onde o aparelho não compartilha arquivo, a folha abre com o texto, como antes; sem folha nenhuma, copia. Cancelar a folha não copia mais (antes o cancelamento caía no copiar). O link da imagem de terceiro não existe mais, pelo conserto de privacidade. Na versão 0.1.5, o Wi-Fi aceita apenas a imagem, para evitar expor a senha como texto."
     },
     {
       "o_que": "Copiar e Compartilhar no Safari do iPhone",
@@ -228,15 +234,20 @@
       "estado": "mudou",
       "testes": [
         "test/app.spec.js › gera no aparelho e guarda no histórico só o texto, as cores, o tamanho e o tipo",
-        "test/qr.spec.js › guarda só texto, tamanho, cores e tipo, com os nomes de antes"
+        "test/qr.spec.js › guarda só texto, tamanho, cores e tipo, com os nomes de antes",
+        "test/app.spec.js › mantém Wi-Fi fora do histórico e oculta as miniaturas e o texto antigos"
       ],
       "evidencia": "Comparado com src/qr.js:92-100 e o sistema do RoqueOS. Os testes usam o sistema falso do SDK: conferem os campos enviados, não o documento no banco.",
-      "nota": "Intencional, pela privacidade. Mesmo lugar (users/{uid}/qrCodes) e mesmos nomes de campo (text, size, fgColor, bgColor, preset), com o carimbo createdAt do sistema. Deixam de ser gravados url (o link do terceiro com o texto dentro), createdAtMs e createdBy (e-mail, nome e foto da conta). Cor, tamanho ou tipo fora da lista caem no padrão antes de gravar."
+      "nota": "Intencional, pela privacidade. Mesmo lugar (users/{uid}/qrCodes) e mesmos nomes de campo (text, size, fgColor, bgColor, preset), com o carimbo createdAt do sistema. Deixam de ser gravados url (o link do terceiro com o texto dentro), createdAtMs e createdBy (e-mail, nome e foto da conta). Cor, tamanho ou tipo fora da lista caem no padrão antes de gravar. Na versão 0.1.5, o Wi-Fi fica fora do histórico e a lista oculta a miniatura e o texto de entradas Wi-Fi antigas, para preservar a senha."
     },
     {
       "o_que": "Gerar com conta grava no histórico sem erro",
-      "estado": "mantida",
-      "evidencia": "A regra do banco da conta (só o dono lê e grava o histórico, sem validar campo) aceita a entrada sem createdBy e createdAtMs; o teste das regras do RoqueOS roda o criar do sistema contra o emulador; o QR Code está em produção desde 28/09 (QA \"QR Code 32\"). Conferido no RoqueOS (veredicto); não há teste no repo do app."
+      "estado": "mudou",
+      "evidencia": "A regra do banco da conta (só o dono lê e grava o histórico, sem validar campo) aceita a entrada sem createdBy e createdAtMs; o teste das regras do RoqueOS roda o criar do sistema contra o emulador; o QR Code está em produção desde 28/09 (QA \"QR Code 32\"). Conferido no RoqueOS (veredicto); não há teste no repo do app.",
+      "testes": [
+        "test/app.spec.js › mantém Wi-Fi fora do histórico e oculta as miniaturas e o texto antigos"
+      ],
+      "nota": "Na versão 0.1.5, o Wi-Fi fica fora do histórico e a lista oculta a miniatura e o texto de entradas Wi-Fi antigas, para preservar a senha."
     },
     {
       "o_que": "Erro ao guardar avisa e deixa o código na tela",
@@ -265,10 +276,11 @@
       "estado": "mudou",
       "testes": [
         "test/app.spec.js › o histórico de antes aparece, da mais nova para a mais velha, sem usar a URL do terceiro",
-        "test/qr.spec.js › nenhum arquivo de src/ tem endereço remoto no código"
+        "test/qr.spec.js › nenhum arquivo de src/ tem endereço remoto no código",
+        "test/app.spec.js › mantém Wi-Fi fora do histórico e oculta as miniaturas e o texto antigos"
       ],
       "evidencia": "Comparado com src/QRCode.vue:135-142,203-218.",
-      "nota": "Intencional. Antes a miniatura era a imagem remota do api.qrserver.com, pela URL gravada. Agora é desenhada no aparelho com o texto e as cores da entrada, sem depender do terceiro, também para as entradas antigas."
+      "nota": "Intencional. Antes a miniatura era a imagem remota do api.qrserver.com, pela URL gravada. Agora é desenhada no aparelho com o texto e as cores da entrada, sem depender do terceiro, também para as entradas antigas. Na versão 0.1.5, o Wi-Fi fica fora do histórico e a lista oculta a miniatura e o texto de entradas Wi-Fi antigas, para preservar a senha."
     },
     {
       "o_que": "Começo do texto em cada entrada",

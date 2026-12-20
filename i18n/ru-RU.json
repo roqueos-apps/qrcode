@@ -46,5 +46,8 @@
   "tipoTelefone": "Телефон",
   "tipoTexto": "Текст",
   "tipoUrl": "Ссылка",
-  "tipoWifi": "Wi-Fi"
+  "tipoWifi": "Wi-Fi",
+  "contraste": "Код должен быть темнее фона.",
+  "corrigir": "Использовать чёрный и белый",
+  "wifiLocal": "Коды Wi-Fi не сохраняются в истории."
 }

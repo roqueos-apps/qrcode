@@ -3,7 +3,7 @@
 // RoqueOS passa por aqui, e só pelo `sistema`.
 //
 // O histórico é a coleção `historico`, que o RoqueOS guarda em `users/{uid}/qrCodes`, o mesmo
-// lugar de antes. Cada código gerado com conta vira uma entrada; sem conta o código aparece do
+// lugar de antes. Cada código não Wi-Fi gerado com conta vira uma entrada; sem conta o código aparece do
 // mesmo jeito (ele nasce no aparelho) e só o histórico fica de fora.
 
 import { computed, ref } from 'vue'
@@ -13,6 +13,8 @@ import {
   TAMANHO_PADRAO,
   TIPOS,
   camposDoHistorico,
+  ehWifi,
+  coresLegiveis,
   gerarImagem,
   novoId,
   ordenarHistorico,
@@ -40,7 +42,16 @@ export function criarQRCode({ sistema, t }) {
   const limpando = ref(false)
 
   const historico = computed(() => ordenarHistorico(docs.value))
-  const podeGerar = computed(() => !gerando.value && Boolean(texto.value.trim()))
+  const wifi = computed(() => ehWifi({ tipo: tipo.value, texto: texto.value }))
+  const semContraste = computed(() => !coresLegiveis(frente.value, fundo.value))
+  function corrigirCores() {
+    frente.value = FRENTE_PADRAO
+    fundo.value = FUNDO_PADRAO
+    sujou()
+  }
+  const podeGerar = computed(
+    () => !semContraste.value && !gerando.value && Boolean(texto.value.trim()),
+  )
 
   const avisar = (mensagem, tipoDoAviso = 'sucesso') =>
     sistema.avisar(mensagem, { tipo: tipoDoAviso })
@@ -110,6 +121,7 @@ export function criarQRCode({ sistema, t }) {
     const pedido = pedidoAtual()
     if (!(await desenhar(pedido))) return
     metrica('qr_generate')
+    if (ehWifi(pedido)) return
     // Sem conta o código está na tela e pronto; só não entra no histórico.
     if (semConta()) {
       avisar(t('entreParaGuardar'), 'aviso')
@@ -133,7 +145,8 @@ export function criarQRCode({ sistema, t }) {
     frente.value = entrada.frente
     fundo.value = entrada.fundo
     tipo.value = entrada.tipo
-    return desenhar(pedidoAtual())
+    sujou()
+    if (!semContraste.value) return desenhar(pedidoAtual())
   }
 
   async function limparHistorico() {
@@ -193,6 +206,10 @@ export function criarQRCode({ sistema, t }) {
         console.error('[qrcode] copiar a imagem:', erro)
       }
     }
+    if (wifi.value) {
+      avisar(t('erroAoCopiar'), 'erro')
+      return false
+    }
     try {
       if (!area?.writeText) throw new Error('sem área de transferência')
       await area.writeText(texto.value)
@@ -215,12 +232,16 @@ export function criarQRCode({ sistema, t }) {
     const titulo = t('nomeDoApp')
     try {
       const arquivo = new File([pngDaImagem(imagem.value)], 'qrcode.png', { type: 'image/png' })
-      const comArquivo = { files: [arquivo], title: titulo, text: texto.value }
+      const comArquivo = {
+        files: [arquivo],
+        title: titulo,
+        ...(wifi.value ? {} : { text: texto.value }),
+      }
       if (nav?.canShare?.(comArquivo)) {
         await nav.share(comArquivo)
         return
       }
-      if (typeof nav?.share === 'function') {
+      if (!wifi.value && typeof nav?.share === 'function') {
         await nav.share({ title: titulo, text: texto.value })
         return
       }
@@ -248,6 +269,9 @@ export function criarQRCode({ sistema, t }) {
     carregandoHistorico,
     limpando,
     podeGerar,
+    wifi,
+    semContraste,
+    corrigirCores,
     sujou,
     escolherTipo,
     gerar,

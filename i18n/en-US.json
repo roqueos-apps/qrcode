@@ -46,5 +46,8 @@
   "tipoTelefone": "Phone",
   "tipoTexto": "Text",
   "tipoUrl": "Link",
-  "tipoWifi": "Wi-Fi"
+  "tipoWifi": "Wi-Fi",
+  "contraste": "The code needs to be darker than the background.",
+  "corrigir": "Use black and white",
+  "wifiLocal": "Wi-Fi codes are kept out of history."
 }
