@@ -2,4 +2,4 @@
 // Gate igual ao job verificar do ci.yml: dependencias do lockfile e yarn verificar.
 @Library('roqueos@feat/shield-sast-dast') _
 roqueosPipeline(stack: 'node', gate: 'yarn install --frozen-lockfile --ignore-scripts && yarn verificar', principal: 'main',
-  dast: ['https://fora-do-escopo.invalid/'], dastEmBranch: true)
+  dast: ['https://nao-medido-teste.roqueos.casa/'], dastEmBranch: true)
