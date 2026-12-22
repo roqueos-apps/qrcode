@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "scan": {
+    "id": "11111111-2222-3333-4444-555555555555",
+    "coverage_complete": true,
+    "coverage_note": "fixture de teste da esteira"
+  },
+  "summary": {
+    "counts_by_severity": {
+      "critical": 0,
+      "high": 1,
+      "medium": 1,
+      "low": 0,
+      "info": 0
+    }
+  },
+  "vulnerabilities": [
+    {
+      "title": "FIXTURE: cabecalho de seguranca ausente marcado alto (sintetico)",
+      "severity": "high",
+      "discovered_by": {
+        "tool": "zap",
+        "rule_id": "fixture-esteira-high"
+      },
+      "instances": [
+        {
+          "location": {
+            "kind": "url",
+            "url": "https://roqueos.com.br/",
+            "line": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "FIXTURE: aviso medio (sintetico)",
+      "severity": "medium",
+      "discovered_by": {
+        "tool": "zap",
+        "rule_id": "fixture-esteira-medium"
+      },
+      "instances": [
+        {
+          "location": {
+            "kind": "url",
+            "url": "https://roqueos.com.br/",
+            "line": null
+          }
+        }
+      ]
+    }
+  ]
+}
